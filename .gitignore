@@ -1,0 +1,53 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# --- Environments & secrets ---
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Data (large / raw, never committed; keep folder placeholders) ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# --- Model checkpoints & training artifacts (final models go to the HF Hub) ---
+# root-anchored so src/models/ (code) is NOT ignored
+/checkpoints/
+/models/
+/outputs/
+/runs/
+wandb/
+mlruns/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# --- Caches ---
+.cache/
+hf_cache/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Local AI assistant context (not part of the repo) ---
+CLAUDE.md
+.claude/
