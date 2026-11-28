@@ -1,0 +1,26 @@
+name: indobart
+description: IndoBART-v2 fine-tuned on a cleaned 50K subset of Liputan6 train. Hyperparameters
+  are untuned common defaults.
+model_type: indobart
+model_name: indobenchmark/indobart-v2
+strip_dateline: true
+train_subset: 50000
+val_subset: 1000
+max_source_length: 512
+max_target_length: 80
+learning_rate: 5.0e-05
+per_device_train_batch_size: 8
+effective_batch_size: 32
+per_device_eval_batch_size: 32
+num_train_epochs: 5
+warmup_ratio: 0.05
+weight_decay: 0.01
+fp16: true
+early_stopping_patience: 2
+eval_num_beams: 1
+num_beams: 4
+no_repeat_ngram_size: 3
+test_sets:
+- canonical
+- xtreme
+seed: 42

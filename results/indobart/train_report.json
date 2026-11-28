@@ -1,0 +1,14 @@
+{
+  "n_in": 193883,
+  "teaser": 5184,
+  "duplicate": 879,
+  "n_out": 187820,
+  "train_used": 50000,
+  "val_used": 1000,
+  "n_gpu": 2,
+  "gradient_accumulation_steps": 2,
+  "train_minutes": 99.6,
+  "best_checkpoint": "/kaggle/working/checkpoints/indobart/checkpoint-1563",
+  "best_val_rougeL": 28.16,
+  "gpu": "Tesla T4"
+}
