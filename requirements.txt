@@ -20,10 +20,14 @@ scikit-learn>=1.3
 
 # --- Abstractive models (IndoBART, IndoT5) ---
 torch>=2.1
-transformers>=4.40
+# <5: in transformers 5.x the IndoBART tokenizer fails to load and the IndoNanoT5
+# tokenizer silently drops its lowercase step (capital letters become <unk>).
+transformers>=4.46,<5
+huggingface-hub<1.0  # transformers 4.x refuses to import with hub >= 1.0
 datasets>=2.18
 accelerate>=0.27
 sentencepiece>=0.1.99
+indobenchmark-toolkit>=0.1.7  # IndoNLGTokenizer for IndoBART
 
 # --- Evaluation ---
 rouge-score>=0.1.2

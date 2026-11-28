@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+import pandas as pd
+
 # "Liputan6 . com , Jakarta :" plus typos seen in train ("Liputan 6", "Liptuan6",
 # "Liputan6 , com"). Requires a colon within the prefix so normal sentences stay.
 _DATELINE = re.compile(
@@ -28,6 +30,23 @@ def strip_dateline(sentences: list[str]) -> list[str]:
     return [first, *rest]
 
 
+def is_teaser(article: list[str], summary: list[str]) -> bool:
+    """True if the 'summary' is the article opening cut off with '. . .' (see reports/eda.md)."""
+    summ, art = " ".join(summary), " ".join(article)
+    return summ.endswith(". . .") and art.startswith(summ[:60])
+
+
+def clean_train(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Drop teaser summaries and duplicate articles. Use on the TRAIN split only."""
+    teaser = df.apply(lambda r: is_teaser(r["article"], r["summary"]), axis=1)
+    key = df["article"].map(lambda a: " ".join(a).lower())
+    dup = key.duplicated() & ~teaser  # count each row under one reason only
+    report = {"n_in": len(df), "teaser": int(teaser.sum()), "duplicate": int(dup.sum())}
+    out = df[~teaser & ~key.duplicated()].reset_index(drop=True)
+    report["n_out"] = len(out)
+    return out, report
+
+
 if __name__ == "__main__":
     assert strip_dateline(["Liputan6 . com , Jakarta : Polisi menangkap X .", "B ."]) == [
         "Polisi menangkap X .",
@@ -41,4 +60,16 @@ if __name__ == "__main__":
     assert strip_dateline(lautan) == lautan
     assert strip_dateline(["Menurut dia : ini benar ."]) == ["Menurut dia : ini benar ."]
     assert strip_dateline([]) == []
+
+    art = ["Polisi menangkap pencuri motor di Jakarta Selatan pada Senin malam .", "B ."]
+    toy = pd.DataFrame(
+        {
+            "article": [art, art, ["C ."], art],
+            "summary": [["Ringkasan ."], ["Lain ."], ["C ."], [art[0][:70] + " . . ."]],
+        }
+    )
+    assert is_teaser(toy.loc[3, "article"], toy.loc[3, "summary"])
+    clean, rep = clean_train(toy)
+    assert rep == {"n_in": 4, "teaser": 1, "duplicate": 1, "n_out": 2}, rep
+    assert clean["summary"].tolist() == [["Ringkasan ."], ["C ."]]
     print("preprocess self-check passed")
