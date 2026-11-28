@@ -86,7 +86,7 @@ def run(config_path: Path, data_dir: Path, results_dir: Path, ckpt_dir: Path, sm
     if smoke:  # tiny end-to-end run to catch bugs before using GPU hours
         cfg.update(name=cfg["name"] + "_smoke", train_subset=16, val_subset=8, test_limit=8,
                    max_steps=2, per_device_train_batch_size=2, per_device_eval_batch_size=4,
-                   gradient_accumulation_steps=1, fp16=False, num_beams=2)
+                   effective_batch_size=2, fp16=False, num_beams=2)
     for item in overrides or []:  # e.g. "max_steps=100"; values parsed as YAML; applied last
         key, value = item.split("=", 1)
         cfg[key] = yaml.safe_load(value)
@@ -117,6 +117,14 @@ def run(config_path: Path, data_dir: Path, results_dir: Path, ckpt_dir: Path, sm
         scores = rouge_scores([to_lines(x) for x in p], [to_lines(x) for x in r]).mean()
         return {**scores.round(2).to_dict(), "gen_words": float(np.mean([len(x.split()) for x in p]))}
 
+    # Same effective batch on 1 GPU (Colab), 2 GPUs (Kaggle T4 x2, DataParallel) or CPU.
+    n_gpu = max(1, torch.cuda.device_count())
+    per_step = cfg["per_device_train_batch_size"] * n_gpu
+    if cfg["effective_batch_size"] % per_step:
+        raise ValueError(f"effective_batch_size must be a multiple of {per_step}")
+    grad_accum = cfg["effective_batch_size"] // per_step
+    report.update(n_gpu=n_gpu, gradient_accumulation_steps=grad_accum)
+
     steps = cfg.get("max_steps", -1)
     strategy = {"eval_strategy": "steps", "save_strategy": "steps", "eval_steps": steps,
                 "save_steps": steps} if steps > 0 else {"eval_strategy": "epoch", "save_strategy": "epoch"}
@@ -125,7 +133,7 @@ def run(config_path: Path, data_dir: Path, results_dir: Path, ckpt_dir: Path, sm
         learning_rate=cfg["learning_rate"],
         per_device_train_batch_size=cfg["per_device_train_batch_size"],
         per_device_eval_batch_size=cfg["per_device_eval_batch_size"],
-        gradient_accumulation_steps=cfg["gradient_accumulation_steps"],
+        gradient_accumulation_steps=grad_accum,
         num_train_epochs=cfg["num_train_epochs"],
         max_steps=steps,
         warmup_ratio=cfg["warmup_ratio"],
