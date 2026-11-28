@@ -1,0 +1,8 @@
+name: lead3_keep_dateline
+description: Ablation. Lead-3 on the raw article, dateline kept.
+method: lead3
+k: 3
+strip_dateline: false
+dataset_config: canonical
+splits: [validation, test]
+seed: 42

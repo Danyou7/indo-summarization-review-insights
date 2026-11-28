@@ -1,0 +1,8 @@
+name: lead3
+description: First 3 sentences of the article, dateline removed.
+method: lead3
+k: 3
+strip_dateline: true
+dataset_config: canonical
+splits: [validation, test]
+seed: 42

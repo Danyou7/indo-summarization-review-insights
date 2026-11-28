@@ -1,0 +1,6 @@
+,validation,validation,validation,validation,test,test,test,test
+,rouge1,rouge2,rougeL,rougeLsum,rouge1,rouge2,rougeL,rougeLsum
+lead3,33.4,17.26,26.53,31.2,35.86,19.64,28.42,33.34
+lead3_keep_dateline,32.06,16.52,25.47,29.95,34.48,18.83,27.31,32.05
+textrank,26.58,11.81,20.68,24.61,28.58,13.54,22.32,26.37
+oracle,48.95,27.35,38.96,45.41,51.53,30.57,41.88,47.74

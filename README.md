@@ -15,7 +15,7 @@ The project has two stages:
 
 | Purpose | Dataset | Notes |
 |---|---|---|
-| Summarization (main) | Liputan6 (Koto et al., 2020) | TODO: access, subset size used |
+| Summarization (main) | Liputan6 (Koto et al., 2020) | Requested from the authors; non-commercial use only, not redistributed. 193,883 / 10,972 / 10,972 (canonical). See [EDA](reports/eda.md). |
 | Summarization (backup) | IndoSum | TODO |
 | Sentiment | SmSA (IndoNLU) | TODO |
 | Reviews | Google Play Store (`google-play-scraper`) | TODO: apps, number of reviews, anonymization |
@@ -33,9 +33,26 @@ The project has two stages:
 
 ## 4. Results
 
-<!-- TODO: table of all models × all metrics (ROUGE-1/2/L, BERTScore, novel n-gram ratio, compression ratio) with 95% bootstrap CIs. -->
+### Extractive baselines (Liputan6 canonical test, n = 10,972)
 
-_No results yet._
+ROUGE F1 (0-100) from `rouge-score`, stemmer off. ROUGE-Lsum is summary-level ROUGE-L,
+the variant the official ROUGE script reports. Source: [`results/extractive_baselines.csv`](results/extractive_baselines.csv).
+
+| Method | ROUGE-1 | ROUGE-2 | ROUGE-L | ROUGE-Lsum |
+|---|---:|---:|---:|---:|
+| Lead-3 | **35.86** | **19.64** | **28.42** | **33.34** |
+| Lead-3, dateline kept (ablation) | 34.48 | 18.83 | 27.31 | 32.05 |
+| TextRank (top 3) | 28.58 | 13.54 | 22.32 | 26.37 |
+| *Oracle (upper bound, uses the reference)* | *51.53* | *30.57* | *41.88* | *47.74* |
+
+- **Pipeline check:** our Lead-3 (dateline kept) and Oracle scores match Koto et al. (2020),
+  Table 4, within 0.01 points (paper: 34.49 / 18.84 / 32.06 and 51.54 / 30.56 / 47.75).
+- **Removing the dateline** (`Liputan6 . com , <City> :`, which summaries never contain)
+  adds about +1.3 ROUGE-Lsum to Lead-3. The same preprocessing is applied to every model.
+- **TextRank is far below Lead-3** on news. 56% of oracle sentences are among the first three
+  (see [EDA](reports/eda.md)). On validation, TextRank beats Lead-3 on ROUGE-1 in only 29.3% of articles.
+
+_Abstractive models, BERTScore, novel n-grams and bootstrap CIs will be added in later phases._
 
 ## 5. Error Analysis & Qualitative Examples
 
@@ -59,7 +76,21 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-<!-- TODO: steps per phase (data, baselines, fine-tuning on Kaggle/Colab, evaluation). -->
+**Data.** Request Liputan6 from the authors ([form](https://github.com/fajri91/sum_liputan6)),
+put `liputan6_data.tar.gz` in `data/raw/`, then:
+
+```bash
+python -m src.data.liputan6                   # canonical -> data/processed/liputan6/
+python -m src.data.liputan6 --config xtreme
+```
+
+**Extractive baselines.**
+
+```bash
+python -m src.run_extractive configs/lead3.yaml configs/lead3_keep_dateline.yaml configs/textrank.yaml configs/oracle.yaml
+```
+
+<!-- TODO: fine-tuning on Kaggle/Colab, evaluation. -->
 
 ## 9. Demo & Models
 

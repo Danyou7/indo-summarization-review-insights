@@ -1,0 +1,16 @@
+{
+  "validation": {
+    "n": 10972,
+    "rouge1": 48.95,
+    "rouge2": 27.35,
+    "rougeL": 38.96,
+    "rougeLsum": 45.41
+  },
+  "test": {
+    "n": 10972,
+    "rouge1": 51.53,
+    "rouge2": 30.57,
+    "rougeL": 41.88,
+    "rougeLsum": 47.74
+  }
+}
