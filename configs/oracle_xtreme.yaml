@@ -1,0 +1,7 @@
+name: oracle_xtreme
+description: Upper bound. Author-provided oracle extractive sentences (uses the reference; not a real method).
+method: oracle
+strip_dateline: false
+dataset_config: xtreme
+splits: [test]
+seed: 42

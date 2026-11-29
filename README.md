@@ -33,51 +33,82 @@ The project has two stages:
 
 ## 4. Results
 
+Full analysis: [reports/evaluation.md](reports/evaluation.md). Every number comes from
+[`results/evaluation/`](results/evaluation/), which `python -m src.run_evaluation` reproduces.
+
+- **ROUGE:** F1 (0-100) from `rouge-score`, stemmer off. ROUGE-Lsum is summary-level
+  ROUGE-L, the variant the official ROUGE script reports.
+- **BERTScore:** F1 with `bert-base-multilingual-cased`, layer 9, lowercased.
+- **CIs:** 95% bootstrap confidence intervals, 1,000 resamples.
+- **Abstractive models:** both are fine-tuned on the same 50K-article subset of the
+  cleaned train split and decoded with beam search (4 beams).
+
 ### Liputan6 canonical test (n = 10,972)
 
-ROUGE F1 (0-100) from `rouge-score`, stemmer off. ROUGE-Lsum is summary-level ROUGE-L,
-the variant the official ROUGE script reports. Sources: [`results/extractive_baselines.csv`](results/extractive_baselines.csv),
-[`results/indobart/scores.json`](results/indobart/scores.json), [`results/indot5/scores.json`](results/indot5/scores.json).
-Abstractive models are fine-tuned on the same 50K-article subset of the cleaned train split and decoded with beam search (4 beams).
+| Method | ROUGE-1 | ROUGE-2 | ROUGE-L | ROUGE-Lsum [95% CI] | BERTScore [95% CI] | Novel 3-grams % |
+|---|---:|---:|---:|---:|---:|---:|
+| **IndoNanoT5-base, fine-tuned** | **39.50** | **21.67** | **33.02** | **36.60** [36.30, 36.91] | **77.46** [77.36, 77.55] | 25.3 |
+| IndoBART-v2, fine-tuned | 38.17 | 20.79 | 31.57 | 35.28 [34.98, 35.60] | 76.80 [76.70, 76.90] | 11.8 |
+| Lead-3 | 35.86 | 19.64 | 28.42 | 33.34 [33.12, 33.57] | 75.60 [75.52, 75.67] | 0.0 |
+| TextRank (top 3) | 28.58 | 13.54 | 22.32 | 26.37 [26.15, 26.58] | 73.36 [73.28, 73.43] | 5.3 |
+| *Oracle (upper bound, uses the reference)* | *51.53* | *30.57* | *41.88* | *47.74* | *79.26* | *4.9* |
+| *Human reference* | | | | | | *71.0* |
 
-| Method | ROUGE-1 | ROUGE-2 | ROUGE-L | ROUGE-Lsum |
-|---|---:|---:|---:|---:|
-| IndoNanoT5-base, fine-tuned | **39.50** | **21.67** | **33.02** | **36.60** |
-| IndoBART-v2, fine-tuned | 38.17 | 20.79 | 31.57 | 35.28 |
-| Lead-3 | 35.86 | 19.64 | 28.42 | 33.34 |
-| Lead-3, dateline kept (ablation) | 34.48 | 18.83 | 27.31 | 32.05 |
-| TextRank (top 3) | 28.58 | 13.54 | 22.32 | 26.37 |
-| *Oracle (upper bound, uses the reference)* | *51.53* | *30.57* | *41.88* | *47.74* |
+### Liputan6 xtreme test (n = 3,862)
 
-- **Pipeline check:** our Lead-3 (dateline kept) and Oracle scores match Koto et al. (2020),
-  Table 4, within 0.01 points (paper: 34.49 / 18.84 / 32.06 and 51.54 / 30.56 / 47.75).
-- **Removing the dateline** (`Liputan6 . com , <City> :`, which summaries never contain)
-  adds about +1.3 ROUGE-Lsum to Lead-3. The same preprocessing is applied to every model.
-- **TextRank is far below Lead-3** on news. 56% of oracle sentences are among the first three
-  (see [EDA](reports/eda.md)). On validation, TextRank beats Lead-3 on ROUGE-1 in only 29.3% of articles.
+The xtreme subset keeps only test pairs whose summary has at least 90% novel 4-grams
+(Koto et al., 2020).
 
-- **Both abstractive models beat Lead-3.** IndoNanoT5 is best: +3.6 ROUGE-1 and +3.3 ROUGE-Lsum over
-  Lead-3, and +1.3 ROUGE-Lsum over IndoBART. Significance tests follow in the evaluation phase.
-- **Training curves differ.** IndoBART's validation ROUGE-L peaked after epoch 1 (28.16), so early
-  stopping kept that checkpoint (3 epochs, 100 min). IndoNanoT5 improved slowly through all 5 epochs
-  (28.83 to 29.44) and its best checkpoint is the last one (432 min, fp32), so more epochs might help it.
-- Hyperparameters are common defaults, not tuned. Training: 2x T4 on Kaggle, effective batch 32.
+| Method | ROUGE-1 | ROUGE-2 | ROUGE-L | ROUGE-Lsum | BERTScore |
+|---|---:|---:|---:|---:|---:|
+| **IndoNanoT5-base, fine-tuned** | **33.70** | **14.16** | **26.51** | **30.35** | **75.65** |
+| IndoBART-v2, fine-tuned | 32.19 | 13.04 | 24.91 | 28.88 | 74.96 |
+| Lead-3 | 30.72 | 12.55 | 22.43 | 27.74 | 73.90 |
+| TextRank (top 3) | 25.45 | 9.04 | 18.57 | 22.95 | 72.29 |
+| *Oracle* | *43.67* | *18.56* | *31.77* | *38.82* | *76.78* |
 
-### Liputan6 xtreme test (n = 3,862), abstractive models
+**Key findings**
 
-The xtreme subset keeps only test pairs whose summary has at least 90% novel 4-grams (Koto et al., 2020),
-so all scores drop.
-
-| Method | ROUGE-1 | ROUGE-2 | ROUGE-L | ROUGE-Lsum |
-|---|---:|---:|---:|---:|
-| IndoNanoT5-base, fine-tuned | **33.70** | **14.16** | **26.51** | **30.35** |
-| IndoBART-v2, fine-tuned | 32.19 | 13.04 | 24.91 | 28.88 |
-
-_BERTScore, novel n-grams, extractive baselines on xtreme and bootstrap CIs will be added in the evaluation phase._
+- **The evaluation code is validated against the paper.** Without dateline removal, our
+  scores match Koto et al. (2020), Table 4:
+  - Lead-3 (canonical) and Oracle (canonical and xtreme): within 0.03 ROUGE.
+  - BERTScore, cased: within 0.1.
+- **Both abstractive models beat every extractive baseline. IndoNanoT5 is best** on all
+  metrics and both test sets.
+  - All pairwise differences are significant (paired bootstrap, p < 0.001).
+  - IndoNanoT5 vs Lead-3: +3.3 ROUGE-Lsum [3.0, 3.5].
+  - IndoNanoT5 vs IndoBART: +1.3 [1.0, 1.6].
+- **Distance to the paper's best model.** IndoNanoT5 is about 1.4 ROUGE-L below
+  BERTExtAbs-IndoBERT (36.60 vs 38.01). It used 27% of the training data and untuned
+  hyperparameters.
+- **Small but consistent gain over IndoBART.** IndoNanoT5 beats IndoBART on only 52% of
+  articles. The abstractive models also fail badly more often than Lead-3 does: ROUGE-Lsum
+  < 15 on 8-10% of articles, against 4%.
+- **Removing the dateline** (`Liputan6 . com , <City> :`, never in summaries) adds about
+  +1.3 ROUGE-Lsum to Lead-3. The same preprocessing is applied to every model.
+- **Training curves differ.**
+  - IndoBART's validation ROUGE-L peaked after epoch 1, so early stopping kept that
+    checkpoint (100 min of training).
+  - IndoNanoT5 improved through all 5 epochs (432 min, fp32), so more epochs might help it.
+  - Hyperparameters are common defaults. Training ran on 2x T4 on Kaggle with an effective
+    batch of 32.
 
 ## 5. Error Analysis & Qualitative Examples
 
-<!-- TODO: hallucination, over-copying, truncated summaries. -->
+Details and examples: [reports/evaluation.md](reports/evaluation.md#4-error-analysis).
+
+- **Both models copy far more than humans do.** Human summaries have 71% novel trigrams,
+  IndoNanoT5 25% and IndoBART 12%. **22% of IndoBART summaries** consist only of text
+  copied from the article.
+- **Wrong focus.** On feature stories that do not open with their main point, a model can
+  summarise a side detail.
+- **Wrong numbers that ROUGE cannot see.** IndoNanoT5 wrote a number that is not in the
+  article in 0.13% of summaries. A manual check found 12 of these 14 to be real errors,
+  such as "2001/2014" for "2001/2004". IndoBART never did this. In that example both models
+  have almost the same ROUGE-Lsum (44.8 vs 44.1).
+- **Truncation:** none to speak of (1 of 10,972 summaries).
+- **Human evaluation:** pending. A blind rating sheet for 50 articles, rated 1-5 on
+  factuality, relevance, coherence and fluency, is in [data/human_eval/](data/human_eval/).
 
 ## 6. Review Insights (Stage B) & Domain Shift
 
@@ -85,7 +116,16 @@ _BERTScore, novel n-grams, extractive baselines on xtreme and bootstrap CIs will
 
 ## 7. Limitations
 
-<!-- TODO: training subset, ROUGE bias, domain shift, single-annotator human evaluation. -->
+- **Reduced training.** Both models were fine-tuned on 50K of 187,820 cleaned training
+  articles, with default hyperparameters. IndoNanoT5 had not converged.
+- **Single-reference metrics.** ROUGE and BERTScore reward overlap with one reference. They
+  penalise valid paraphrases and barely notice factual errors.
+- **Lengths differ.** The extractive baselines are not length-matched: about 50 words,
+  against about 26 for the models.
+- **Lowercase models.** Both models only output lowercase text, so BERTScore is computed
+  lowercased and cannot be compared with the paper's cased BERTScore.
+- **One rater.** The human evaluation is done by a single rater (the author) on 50 articles.
+- <!-- TODO (Stage B): domain shift from news to informal reviews. -->
 
 ## 8. How to Reproduce
 
@@ -109,6 +149,7 @@ python -m src.data.liputan6 --config xtreme
 
 ```bash
 python -m src.run_extractive configs/lead3.yaml configs/lead3_keep_dateline.yaml configs/textrank.yaml configs/oracle.yaml
+python -m src.run_extractive configs/lead3_xtreme.yaml configs/textrank_xtreme.yaml configs/oracle_xtreme.yaml
 ```
 
 **Fine-tuning** (GPU; see `notebooks/03_finetune_indobart.ipynb` for the Kaggle setup).
@@ -117,7 +158,14 @@ python -m src.run_extractive configs/lead3.yaml configs/lead3_keep_dateline.yaml
 python -m src.train_seq2seq configs/indobart.yaml   # also configs/indot5.yaml
 ```
 
-<!-- TODO: evaluation. -->
+**Evaluation.** This needs the predictions of all systems. The models write theirs in
+`results/<name>/`. BERTScore takes about 2 h on a laptop CPU and is then cached.
+
+```bash
+python -m src.run_evaluation                  # -> results/evaluation/
+python -m src.evaluation.human_eval make      # blind rating sheet for 50 articles
+python -m src.evaluation.human_eval collect   # after rating
+```
 
 ## 9. Demo & Models
 

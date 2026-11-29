@@ -1,0 +1,10 @@
+name: textrank_xtreme
+description: TextRank (TF-IDF cosine graph + PageRank, damping 0.85), top 3 sentences
+  in article order, dateline removed.
+method: textrank
+k: 3
+strip_dateline: true
+dataset_config: xtreme
+splits:
+- test
+seed: 42

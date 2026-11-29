@@ -1,0 +1,4 @@
+system,n,full_copy_%,new_number_%,truncated_%,any_new_content_word_%,new_content_words_mean
+Reference,10972,0.04,1.69,0.0,93.28,3.3
+IndoBART,10972,21.91,0.0,0.0,16.36,0.19
+IndoNanoT5,10972,5.04,0.13,0.01,41.84,0.58

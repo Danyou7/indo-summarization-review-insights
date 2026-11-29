@@ -1,0 +1,17 @@
+system_a,system_b,metric,diff,ci_low,ci_high,p_value,significant
+IndoNanoT5,IndoBART,rouge1,1.332,1.046,1.615,0.0,True
+IndoNanoT5,IndoBART,rouge2,0.88,0.617,1.131,0.0,True
+IndoNanoT5,IndoBART,rougeLsum,1.321,1.037,1.599,0.0,True
+IndoNanoT5,IndoBART,bertscore,0.66,0.564,0.749,0.0,True
+IndoNanoT5,Lead-3,rouge1,3.638,3.366,3.904,0.0,True
+IndoNanoT5,Lead-3,rouge2,2.024,1.78,2.264,0.0,True
+IndoNanoT5,Lead-3,rougeLsum,3.258,2.987,3.51,0.0,True
+IndoNanoT5,Lead-3,bertscore,1.861,1.775,1.948,0.0,True
+IndoBART,Lead-3,rouge1,2.306,2.052,2.563,0.0,True
+IndoBART,Lead-3,rouge2,1.144,0.924,1.376,0.0,True
+IndoBART,Lead-3,rougeLsum,1.937,1.692,2.181,0.0,True
+IndoBART,Lead-3,bertscore,1.201,1.12,1.281,0.0,True
+Lead-3,TextRank,rouge1,7.285,7.031,7.543,0.0,True
+Lead-3,TextRank,rouge2,6.104,5.867,6.323,0.0,True
+Lead-3,TextRank,rougeLsum,6.974,6.732,7.223,0.0,True
+Lead-3,TextRank,bertscore,2.24,2.153,2.328,0.0,True
