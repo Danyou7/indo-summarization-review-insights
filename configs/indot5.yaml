@@ -10,7 +10,7 @@ max_target_length: 80
 learning_rate: 1.0e-4
 per_device_train_batch_size: 4
 effective_batch_size: 32       # gradient accumulation derived from the number of GPUs
-per_device_eval_batch_size: 32
+per_device_eval_batch_size: 8   # 32 runs out of T4 memory with fp32 + 4-beam test decoding
 num_train_epochs: 5
 warmup_ratio: 0.05
 weight_decay: 0.01
