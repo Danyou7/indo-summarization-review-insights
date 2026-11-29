@@ -1,0 +1,18 @@
+{
+  "canonical_test": {
+    "n": 10972,
+    "rouge1": 39.5,
+    "rouge2": 21.67,
+    "rougeL": 33.02,
+    "rougeLsum": 36.6,
+    "predict_minutes": 48.7
+  },
+  "xtreme_test": {
+    "n": 3862,
+    "rouge1": 33.7,
+    "rouge2": 14.16,
+    "rougeL": 26.51,
+    "rougeLsum": 30.35,
+    "predict_minutes": 17.3
+  }
+}

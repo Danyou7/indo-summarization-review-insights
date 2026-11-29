@@ -1,0 +1,27 @@
+name: indot5
+description: IndoNanoT5-base fine-tuned on the same cleaned 50K subset. fp32, because
+  T5 often overflows (NaN) in fp16 and the T4 has no fast bf16. Hyperparameters are
+  untuned common defaults.
+model_type: t5
+model_name: LazarusNLP/IndoNanoT5-base
+strip_dateline: true
+train_subset: 50000
+val_subset: 1000
+max_source_length: 512
+max_target_length: 80
+learning_rate: 0.0001
+per_device_train_batch_size: 4
+effective_batch_size: 32
+per_device_eval_batch_size: 8
+num_train_epochs: 5
+warmup_ratio: 0.05
+weight_decay: 0.01
+fp16: false
+early_stopping_patience: 2
+eval_num_beams: 1
+num_beams: 4
+no_repeat_ngram_size: 3
+test_sets:
+- canonical
+- xtreme
+seed: 42

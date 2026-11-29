@@ -37,11 +37,13 @@ The project has two stages:
 
 ROUGE F1 (0-100) from `rouge-score`, stemmer off. ROUGE-Lsum is summary-level ROUGE-L,
 the variant the official ROUGE script reports. Sources: [`results/extractive_baselines.csv`](results/extractive_baselines.csv),
-[`results/indobart/scores.json`](results/indobart/scores.json).
+[`results/indobart/scores.json`](results/indobart/scores.json), [`results/indot5/scores.json`](results/indot5/scores.json).
+Abstractive models are fine-tuned on the same 50K-article subset of the cleaned train split and decoded with beam search (4 beams).
 
 | Method | ROUGE-1 | ROUGE-2 | ROUGE-L | ROUGE-Lsum |
 |---|---:|---:|---:|---:|
-| IndoBART-v2, fine-tuned (beam 4) | **38.17** | **20.79** | **31.57** | **35.28** |
+| IndoNanoT5-base, fine-tuned | **39.50** | **21.67** | **33.02** | **36.60** |
+| IndoBART-v2, fine-tuned | 38.17 | 20.79 | 31.57 | 35.28 |
 | Lead-3 | 35.86 | 19.64 | 28.42 | 33.34 |
 | Lead-3, dateline kept (ablation) | 34.48 | 18.83 | 27.31 | 32.05 |
 | TextRank (top 3) | 28.58 | 13.54 | 22.32 | 26.37 |
@@ -54,13 +56,24 @@ the variant the official ROUGE script reports. Sources: [`results/extractive_bas
 - **TextRank is far below Lead-3** on news. 56% of oracle sentences are among the first three
   (see [EDA](reports/eda.md)). On validation, TextRank beats Lead-3 on ROUGE-1 in only 29.3% of articles.
 
-- **IndoBART-v2** (fine-tuned on a 50K-article subset of the cleaned train split) beats Lead-3
-  by +2.3 ROUGE-1 and +1.9 ROUGE-Lsum. On the harder xtreme test set (n = 3,862) it scores
-  32.19 / 13.04 / 24.91 / 28.88. Validation ROUGE-L peaked after epoch 1 (28.16) and did not
-  improve in epochs 2-3, so early stopping kept the epoch-1 checkpoint. Hyperparameters are
-  common defaults, not tuned. Training: 2x T4 on Kaggle, 100 min.
+- **Both abstractive models beat Lead-3.** IndoNanoT5 is best: +3.6 ROUGE-1 and +3.3 ROUGE-Lsum over
+  Lead-3, and +1.3 ROUGE-Lsum over IndoBART. Significance tests follow in the evaluation phase.
+- **Training curves differ.** IndoBART's validation ROUGE-L peaked after epoch 1 (28.16), so early
+  stopping kept that checkpoint (3 epochs, 100 min). IndoNanoT5 improved slowly through all 5 epochs
+  (28.83 to 29.44) and its best checkpoint is the last one (432 min, fp32), so more epochs might help it.
+- Hyperparameters are common defaults, not tuned. Training: 2x T4 on Kaggle, effective batch 32.
 
-_IndoT5, BERTScore, novel n-grams and bootstrap CIs will be added in later phases._
+### Liputan6 xtreme test (n = 3,862), abstractive models
+
+The xtreme subset keeps only test pairs whose summary has at least 90% novel 4-grams (Koto et al., 2020),
+so all scores drop.
+
+| Method | ROUGE-1 | ROUGE-2 | ROUGE-L | ROUGE-Lsum |
+|---|---:|---:|---:|---:|
+| IndoNanoT5-base, fine-tuned | **33.70** | **14.16** | **26.51** | **30.35** |
+| IndoBART-v2, fine-tuned | 32.19 | 13.04 | 24.91 | 28.88 |
+
+_BERTScore, novel n-grams, extractive baselines on xtreme and bootstrap CIs will be added in the evaluation phase._
 
 ## 5. Error Analysis & Qualitative Examples
 
