@@ -28,7 +28,7 @@ Part of [indo-summarization-review-insights]({github}).
   The dateline (`Liputan6 . com , <City> :`) is removed from inputs.
 - Max input / target length: {max_source_length} / {max_target_length} tokens.
 - Early stopping on ROUGE-L of a fixed {val_used:,}-article validation subset.
-- Hardware: {gpu}, {train_minutes} minutes.
+- Hardware: {n_gpu}x {gpu}, {train_minutes} minutes of training.
 
 ## Results (beam search, {num_beams} beams)
 
