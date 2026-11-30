@@ -1,0 +1,10 @@
+name: reviews
+description: Newest Google Play reviews (Indonesian store) for one e-commerce app and one digital bank. Personal data is dropped at download time.
+apps:
+  tokopedia: com.tokopedia.tkpd
+  seabank: id.co.bankbkemobile.digitalbank
+n_reviews: 5000
+lang: id
+country: id
+pause_seconds: 2.0
+seed: 42

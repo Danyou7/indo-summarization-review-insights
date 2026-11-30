@@ -95,9 +95,12 @@ def model_card(results_dir: Path, repo_id: str, github: str) -> str:
 
 
 def push_model(best_dir: Path, results_dir: Path, repo_id: str, token: str,
-               github: str, private: bool = True) -> str:
-    """Upload `best_dir` (model + tokenizer) and its model card. Private by default."""
-    card = model_card(results_dir, repo_id, github)
+               github: str, private: bool = True, card: str | None = None) -> str:
+    """Upload `best_dir` (model + tokenizer) and its model card. Private by default.
+
+    `card` overrides the summarization model card (used for the sentiment model).
+    """
+    card = card or model_card(results_dir, repo_id, github)
     (Path(best_dir) / "README.md").write_text(card, encoding="utf-8")
     api = HfApi(token=token)
     api.create_repo(repo_id, private=private, exist_ok=True)

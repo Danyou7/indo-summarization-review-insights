@@ -35,7 +35,7 @@ bert-score>=0.3.13
 
 # --- Stage B: review insights ---
 google-play-scraper>=1.2
-sentence-transformers>=2.6
+sentence-transformers>=2.6,<6  # 6.x requires transformers>=5 (see the pin above)
 bertopic>=0.16
 
 # --- Demo ---
