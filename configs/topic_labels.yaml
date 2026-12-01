@@ -1,0 +1,43 @@
+# Human-readable topic names: the author's reading of each topic's keywords and summaries
+# (results/reviews/<app>/topics.csv, summaries.csv). Valid only for the topic ids of the
+# committed run of `python -m src.run_reviews configs/reviews.yaml`.
+tokopedia:
+  0: Sellers & products
+  1: Vouchers not usable
+  2: Promos fail at checkout
+  3: "Praise: cheap, easy"
+  4: Ratings / slower app
+  5: Shipping cost (no free ongkir)
+  6: Refund & balance withdrawal
+  7: Late or missing deliveries
+  8: Refunds for bad items
+  9: Bugs after updates
+  10: Puzzle verification
+  11: Scams / fake sellers
+  12: Address, number, PIN changes
+  13: Phone change / heavy app
+  14: COD & medicine
+  15: Auto-playing video/music
+  16: Product search
+  17: Account hacked/deactivated
+  18: Cannot install/open
+seabank:
+  0: "Praise: helpful"
+  1: "Praise: easy transactions"
+  2: "Praise: good digital bank"
+  3: Free, fast transfers
+  4: "Praise: easy to use"
+  5: Login & account verification
+  6: "Praise: transactions & saving"
+  7: Loan feature unavailable
+  8: Loan & account access
+  9: Admin fees
+  10: "Praise: fast"
+  11: Free transfers to e-wallets
+  12: Limits & phone verification
+  13: "Praise: safe"
+  14: Transfers/QRIS not received
+  15: Ratings
+  16: "Praise: practical"
+  17: Pending withdrawals, slow CS
+  18: "Praise: free fees"
