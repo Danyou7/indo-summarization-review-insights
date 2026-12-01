@@ -40,7 +40,8 @@ EXAMPLE = (
 st.set_page_config(page_title="Indonesian summarization & review insights", layout="wide")
 
 
-@st.cache_resource(show_spinner="Loading model (first time only)...")
+# max_entries=1: keep one model in memory (free hosting has about 2.7 GB RAM).
+@st.cache_resource(show_spinner="Loading model (about a minute the first time)...", max_entries=1)
 def get_summarizer(name: str):
     from src.reviews.summarize import Summarizer
 
