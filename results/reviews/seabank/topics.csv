@@ -1,0 +1,21 @@
+topic,n,mean_stars,share,%negative,%neutral,%positive,words,c_v
+-1,337,4.28,21.2,24.3,12.2,63.5,,
+0,192,4.87,12.1,1.6,0.5,97.9,"bagus, membantu, lancar, semoga, puas, bagus membantu, pelayanan, suka, nyaman, mantap",0.28
+1,152,4.91,9.6,2.0,3.3,94.7,"pakai, membantu, suka, senang, transaksi, mudah, best, suka pakai, puas, bertransaksi",0.31
+2,98,4.9,6.2,3.1,2.0,94.9,"bagus, membantu, good, transaksi, terbaik, digital, kalo, mantap, kebutuhan, nabung",0.35
+3,90,4.93,5.7,1.1,5.6,93.3,"transfer, bertransaksi, biaya transfer, transfer cepat, gratis, cepat, transfer mudah, biaya, gratis transfer, mudah",0.6
+4,87,4.92,5.5,0.0,0.0,100.0,"mudah, gampang, mudah membantu, mudah mudah, mudah cepat, praktis, simpel, mudah transaksi, membantu mudah, serba",0.7
+5,79,2.05,5.0,84.8,15.2,0.0,"login, akun, masuk, cs, verifikasi, hp, pas, susah, daftar, nomor",0.74
+6,79,4.95,5.0,2.5,5.1,92.4,"transaksi, membantu transaksi, transaksi mudah, membantu, keuangan, tabungan, cepat, cepat transaksi, uang, transaksi cepat",0.54
+7,75,3.93,4.7,54.7,29.3,16.0,"pinjaman, acc, sayang, pinjam, fitur pinjaman, darurat, fitur, dana, mengajukan, muncul",0.57
+8,71,3.23,4.5,53.5,36.6,9.9,"pinjam, akun, buka, dibuka, muncul, pakai, kartu, mohon, kecewa, pinjaman",0.35
+9,60,4.55,3.8,30.0,10.0,60.0,"biaya, bebas, murah, free, bos, administrasi, mahal, transfer, ya, mudah gratis",0.32
+10,57,4.82,3.6,1.8,0.0,98.2,"cepat, ribet, bagus cepat, proses cepat, cepat ribet, proses, praktis, cepat mantap, mantap, simple",0.66
+11,57,4.82,3.6,8.8,31.6,59.6,"gratis, transfer, transfer gratis, gratis transfer, biaya, wallet, harian, tambahan, bunga, senang pakai",0.73
+12,44,4.0,2.8,38.6,6.8,54.5,"limit, ah, mantap, jaya, lancar jaya, susah, jos, cuman, lancar, sih",0.34
+13,35,4.86,2.2,0.0,0.0,100.0,"aman, mudah aman, cepat aman, terpercaya, aman terpercaya, aman cepat, mudah, berguna, cepat, keamanan",0.83
+14,26,1.85,1.6,65.4,30.8,3.8,"masuk, berhasil, saldo, rekening, qris, menerima, jam, uang, transfer, proses",0.48
+15,18,4.28,1.1,22.2,22.2,55.6,"bintang, langsung, kartu, klik, lihat, kalo, jujur, hehe, layak, isi",0.33
+16,12,5.0,0.8,0.0,0.0,100.0,"gampang, bagus gampang, mudah terpercaya, praktis bagus, ditingkatkan, mudah, sebelah, cepat suka, praktis, urusan",0.34
+17,11,1.64,0.7,90.9,9.1,0.0,"menunggu, minggu, pending, kerja, kalo, kemarin, tarik tunai, tarik, atm, mulu",0.5
+18,10,4.9,0.6,0.0,0.0,100.0,"gratis, bagus semoga, bagus gratis, gratis bagus, sip, gratis cepat, ewallet, enak transaksi, gratis senang, cepat gratis",0.47

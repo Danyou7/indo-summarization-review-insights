@@ -16,9 +16,8 @@ The project has two stages:
 | Purpose | Dataset | Notes |
 |---|---|---|
 | Summarization (main) | Liputan6 (Koto et al., 2020) | Requested from the authors; non-commercial use only, not redistributed. 193,883 / 10,972 / 10,972 (canonical). See [EDA](reports/eda.md). |
-| Summarization (backup) | IndoSum | TODO |
-| Sentiment | SmSA (IndoNLU) | TODO |
-| Reviews | Google Play Store (`google-play-scraper`) | TODO: apps, number of reviews, anonymization |
+| Sentiment | SmSA (IndoNLU), Apache-2.0 | 11,000 / 1,260 / 500 reviews, labelled negative / neutral / positive. Downloaded from GitHub at run time; no test text appears in train. |
+| Reviews | Google Play Store (`google-play-scraper`) | Tokopedia and SeaBank, 5,000 newest reviews each (Nov 2026). Only text, stars, date, app version and helpful votes are kept; names, avatars and ids are dropped. Raw reviews are not committed. |
 
 ## 3. Methods
 
@@ -112,7 +111,31 @@ Details and examples: [reports/evaluation.md](reports/evaluation.md#4-error-anal
 
 ## 6. Review Insights (Stage B) & Domain Shift
 
-<!-- TODO: key findings; formal news vs informal reviews. -->
+Full report: [reports/review_insights.md](reports/review_insights.md). The method takes
+5,000 newest Google Play reviews per app, with no personal data kept, and runs them
+through four steps:
+
+1. Cleaning, including slang normalisation.
+2. Sentiment: IndoBERT fine-tuned on SmSA, with test accuracy 0.902 and macro-F1 0.866.
+3. Topics: BERTopic.
+4. A summary of each topic × sentiment group by the Stage A summarizers.
+
+| | Tokopedia (marketplace) | SeaBank (digital bank) |
+|---|---|---|
+| Reviews analysed | 4,095 (Aug–Nov 2026) | 1,590 (21–29 Nov 2026) |
+| Sentiment | **81.6% negative** | **70.4% positive** |
+| Top complaints | promos/vouchers failing at checkout (18% of complaints); sellers & products (10%); refunds and balance withdrawal (11%); no more free shipping (7%) | login & account verification (22%); loan feature not available (25%); transfers/QRIS not received (5%) |
+| Most praised | low prices, discounts, easy shopping | free and fast transfers, ease of use, safety |
+
+**Domain shift (news → reviews).** IndoBART collapses into copying on reviews:
+
+- 54-65% of its summaries are pure copies of the input reviews, against 22% on news.
+- Only 2-4% of its trigrams are novel, against 12% on news.
+
+IndoNanoT5 keeps its news behaviour (26-29% novel trigrams). Both models still
+summarize mostly the first, most typical reviews instead of merging the whole group.
+The sentiment model and the review summaries still need manual checks; a blind rating
+sheet is in `src/reviews/human_eval.py`.
 
 ## 7. Limitations
 
@@ -125,7 +148,11 @@ Details and examples: [reports/evaluation.md](reports/evaluation.md#4-error-anal
 - **Lowercase models.** Both models only output lowercase text, so BERTScore is computed
   lowercased and cannot be compared with the paper's cased BERTScore.
 - **One rater.** The human evaluation is done by a single rater (the author) on 50 articles.
-- <!-- TODO (Stage B): domain shift from news to informal reviews. -->
+- **Domain shift in Stage B.**
+  - The summarizers were trained on news. On reviews they mostly reuse the most typical reviews.
+  - The sentiment model was trained on SmSA (restaurant and place reviews), not app reviews.
+  - Review samples cover different periods (3.5 months vs 8 days).
+  - Topic names are the author's interpretation.
 
 ## 8. How to Reproduce
 
@@ -166,6 +193,21 @@ python -m src.run_evaluation                  # -> results/evaluation/
 python -m src.evaluation.human_eval make      # blind rating sheet for 50 articles
 python -m src.evaluation.human_eval collect   # after rating
 ```
+
+**Stage B: review insights.**
+
+1. Fine-tune the sentiment model on a GPU with `notebooks/06a_finetune_sentiment.ipynb`.
+   It uploads the model to the Hub.
+2. Put `HF_TOKEN=...` in `.env`. The models are private on the Hub.
+3. Run:
+
+```bash
+python -m src.reviews.scraper configs/reviews.yaml   # 5,000 newest reviews per app -> data/raw/reviews/
+python -m src.run_reviews configs/reviews.yaml       # ~15 min on CPU -> results/reviews/
+python -m src.reviews.human_eval make                # manual sentiment + summary checks
+```
+
+Re-scraping returns newer reviews, so the exact numbers will differ.
 
 ## 9. Demo & Models
 

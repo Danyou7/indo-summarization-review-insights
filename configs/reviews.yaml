@@ -8,3 +8,15 @@ lang: id
 country: id
 pause_seconds: 2.0
 seed: 42
+# topics (BERTopic)
+embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+# Chosen by comparing settings on number of topics, largest-topic share, outlier share and
+# c_v coherence (no labels involved). Defaults (min_samples = min_topic_size) merged most
+# Tokopedia reviews into one topic (92%) and a third of SeaBank reviews into another.
+min_topic_size: {tokopedia: 30, seabank: 10}   # smaller app sample -> smaller clusters
+min_samples: 5
+nr_topics: 20          # merge similar topics after clustering
+top_n_words: 10
+# sentiment + summaries
+sentiment_model: Danyou7/indobert-base-p1-smsa   # private; HF_TOKEN from .env
+min_group: 10          # topic x sentiment groups smaller than this are not summarized

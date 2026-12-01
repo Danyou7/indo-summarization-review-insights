@@ -21,9 +21,10 @@ import pandas as pd
 LEXICON_URL = "https://raw.githubusercontent.com/nasalsabila/kamus-alay/master/colloquial-indonesian-lexicon.csv"
 LEXICON_PATH = Path("data/raw/colloquial-indonesian-lexicon.csv")
 MIN_WORDS = 4
-# Review-domain terms the lexicon lacks.
+# Review-domain terms the lexicon lacks or maps wrongly (it maps "co" to "cowok"; in
+# shopping reviews "co" means checkout).
 EXTRA_SLANG = {"apk": "aplikasi", "apl": "aplikasi", "aplkasi": "aplikasi", "tf": "transfer",
-               "trf": "transfer", "verif": "verifikasi"}
+               "trf": "transfer", "verif": "verifikasi", "co": "checkout"}
 
 _URL = re.compile(r"https?://\S+|www\.\S+")
 _EMAIL = re.compile(r"\S+@\S+\.\S+")
@@ -64,6 +65,7 @@ if __name__ == "__main__":
     s = {"gak": "enggak", "bgt": "banget", **EXTRA_SLANG}
     assert clean("Apk nya GAK bisa dibuka bgt!!! 😡😡", s) == "aplikasi nya enggak bisa dibuka banget!!!"
     assert clean("mantappp tf lancar", s) == "mantap transfer lancar"
+    assert clean("gak bisa co", {"co": "cowok", **s}) == "enggak bisa checkout"  # override beats lexicon
     assert clean("hubungi 0812-3456-7890 atau a@b.com https://x.co ya", s) == "hubungi atau ya"
     assert clean("saat ini oke", s) == "saat ini oke"  # double letters kept
     df = preprocess(pd.DataFrame({"content": ["bagus", "aplikasi sering error saat login", None]}), s)

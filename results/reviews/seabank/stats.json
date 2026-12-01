@@ -1,0 +1,14 @@
+{
+  "reviews_raw": 5000,
+  "reviews_clean": 1590,
+  "date_min": "2026-11-21T12:57:00",
+  "date_max": "2026-11-29T19:58:46",
+  "n_topics": 19,
+  "outlier_share_%": 21.2,
+  "mean_c_v": 0.497,
+  "sentiment_share_%": {
+    "positive": 70.4,
+    "negative": 19.6,
+    "neutral": 9.9
+  }
+}

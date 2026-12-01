@@ -1,0 +1,4 @@
+system,groups,novel_1,novel_2,novel_3,summary_words,compression,full_copy_%,new_number_%
+IndoNanoT5,31,2.95,15.44,26.05,28.77,0.05,6.45,0.0
+IndoBART,31,0.21,0.92,2.38,50.32,0.09,64.52,0.0
+centroid_review,31,0.0,0.0,0.0,19.93,0.02,100.0,0.0

@@ -1,0 +1,64 @@
+{
+  "test_n": 500,
+  "test_accuracy": 0.902,
+  "test_macro_f1": 0.8664,
+  "best_val_macro_f1": 0.9157528118323991,
+  "report": {
+    "negative": {
+      "precision": 0.9095022624434389,
+      "recall": 0.9852941176470589,
+      "f1-score": 0.9458823529411765,
+      "support": 204.0
+    },
+    "neutral": {
+      "precision": 0.9636363636363636,
+      "recall": 0.6022727272727273,
+      "f1-score": 0.7412587412587412,
+      "support": 88.0
+    },
+    "positive": {
+      "precision": 0.8794642857142857,
+      "recall": 0.9471153846153846,
+      "f1-score": 0.9120370370370371,
+      "support": 208.0
+    },
+    "accuracy": 0.902,
+    "macro avg": {
+      "precision": 0.9175343039313627,
+      "recall": 0.8448940765117235,
+      "f1-score": 0.8663927104123182,
+      "support": 500.0
+    },
+    "weighted avg": {
+      "precision": 0.9065340659340659,
+      "recall": 0.902,
+      "f1-score": 0.8957889458689458,
+      "support": 500.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "rows_true_cols_pred": [
+      [
+        201,
+        0,
+        3
+      ],
+      [
+        11,
+        53,
+        24
+      ],
+      [
+        9,
+        2,
+        197
+      ]
+    ]
+  },
+  "gpu": "Tesla T4"
+}
