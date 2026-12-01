@@ -72,8 +72,8 @@ The xtreme subset keeps only test pairs whose summary has at least 90% novel 4-g
   scores match Koto et al. (2020), Table 4:
   - Lead-3 (canonical) and Oracle (canonical and xtreme): within 0.03 ROUGE.
   - BERTScore, cased: within 0.1.
-- **Both abstractive models beat every extractive baseline. IndoNanoT5 is best** on all
-  metrics and both test sets.
+- **On automatic metrics, both abstractive models beat every extractive baseline, and
+  IndoNanoT5 is best** on all of them and on both test sets.
   - All pairwise differences are significant (paired bootstrap, p < 0.001).
   - IndoNanoT5 vs Lead-3: +3.3 ROUGE-Lsum [3.0, 3.5].
   - IndoNanoT5 vs IndoBART: +1.3 [1.0, 1.6].
@@ -106,8 +106,21 @@ Details and examples: [reports/evaluation.md](reports/evaluation.md#4-error-anal
   such as "2001/2014" for "2001/2004". IndoBART never did this. In that example both models
   have almost the same ROUGE-Lsum (44.8 vs 44.1).
 - **Truncation:** none to speak of (1 of 10,972 summaries).
-- **Human evaluation:** pending. A blind rating sheet for 50 articles, rated 1-5 on
-  factuality, relevance, coherence and fluency, is in [data/human_eval/](data/human_eval/).
+- **Human evaluation reverses the ROUGE ranking on factuality.** 50 articles were rated
+  blind, 1-5, by one rater.
+
+  | System | Factuality | Relevance | Coherence | Fluency | Factuality ≤ 3 |
+  |---|---:|---:|---:|---:|---:|
+  | Lead-3 | **5.00** | **4.24** | **4.44** | 4.70 | 0% |
+  | IndoBART-v2 | 4.66 | 4.04 | 4.34 | **4.92** | 10% |
+  | IndoNanoT5-base | 4.24 | 4.02 | 4.24 | 4.56 | 22% |
+
+  - Factuality differences are all significant (paired bootstrap); relevance and coherence
+    are not.
+  - IndoNanoT5's errors are wrong roles, people and places, and opinions stated as facts.
+  - **The model with the best ROUGE is the least faithful.** For uses where correctness
+    matters, ROUGE alone would pick the wrong model. Details:
+    [reports/evaluation.md](reports/evaluation.md#5-human-evaluation).
 
 ## 6. Review Insights (Stage B) & Domain Shift
 
@@ -116,7 +129,8 @@ Full report: [reports/review_insights.md](reports/review_insights.md). The metho
 through four steps:
 
 1. Cleaning, including slang normalisation.
-2. Sentiment: IndoBERT fine-tuned on SmSA, with test accuracy 0.902 and macro-F1 0.866.
+2. Sentiment: IndoBERT fine-tuned on SmSA. Test accuracy is 0.902 and macro-F1 0.866; on
+   200 hand-labelled app reviews it drops to 0.855 and 0.761.
 3. Topics: BERTopic.
 4. A summary of each topic × sentiment group by the Stage A summarizers.
 
@@ -134,8 +148,11 @@ through four steps:
 
 IndoNanoT5 keeps its news behaviour (26-29% novel trigrams). Both models still
 summarize mostly the first, most typical reviews instead of merging the whole group.
-The sentiment model and the review summaries still need manual checks; a blind rating
-sheet is in `src/reviews/human_eval.py`.
+
+**Do the summaries represent each group?** All 57 groups were rated blind, 1-5:
+
+- **IndoBART 4.56, IndoNanoT5 3.95**, a difference of +0.61 [0.39, 0.83].
+- As on news, the copy-heavy model is the more faithful one.
 
 ## 7. Limitations
 

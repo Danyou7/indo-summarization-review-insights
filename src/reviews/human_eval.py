@@ -17,6 +17,7 @@ committed.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -79,7 +80,24 @@ def collect() -> dict:
     summ[["item", "app", "n_reviews", "system", "score"]].to_csv(DIR / "review_summary_ratings.csv", index=False)
     pd.DataFrame([{"item": i, "label": l} for i, l in zip(sent["item"], y_true)]).to_csv(
         DIR / "review_sentiment_labels.csv", index=False)
-    return {"sentiment": sentiment, "summary_mean_score": summ.groupby("system")["score"].mean().round(2).to_dict()}
+
+    from src.evaluation.bootstrap import paired_bootstrap
+
+    wide = summ.pivot(index="item", columns="system", values="score")
+    result = {
+        "sentiment": sentiment,
+        "summaries": {
+            "n_groups": len(wide),
+            "mean_score": summ.groupby("system")["score"].mean().round(2).to_dict(),
+            "mean_score_per_app": {f"{a}/{s}": v for (a, s), v in
+                                   summ.groupby(["app", "system"])["score"].mean().round(2).items()},
+            "share_score_le_2_%": summ.groupby("system")["score"].apply(lambda s: round(100 * (s <= 2).mean(), 1)).to_dict(),
+            "IndoBART_minus_IndoNanoT5": {k: round(float(v), 3) for k, v in
+                                          paired_bootstrap(wide["IndoBART"], wide["IndoNanoT5"]).items()},
+        },
+    }
+    (Path("results/reviews") / "manual_eval.json").write_text(json.dumps(result, indent=2))
+    return result
 
 
 if __name__ == "__main__":

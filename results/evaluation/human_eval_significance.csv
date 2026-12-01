@@ -1,0 +1,13 @@
+criterion,system_a,system_b,diff,ci_low,ci_high,p_value,significant
+factuality,IndoBART,IndoNanoT5,0.42,0.12,0.76,0.003,True
+factuality,IndoBART,Lead-3,-0.34,-0.58,-0.12,1.0,True
+factuality,IndoNanoT5,Lead-3,-0.76,-1.08,-0.48,1.0,True
+relevance,IndoBART,IndoNanoT5,0.02,-0.28,0.32,0.433,False
+relevance,IndoBART,Lead-3,-0.2,-0.44,0.04,0.963,False
+relevance,IndoNanoT5,Lead-3,-0.22,-0.48,0.04,0.959,False
+coherence,IndoBART,IndoNanoT5,0.1,-0.2,0.42,0.241,False
+coherence,IndoBART,Lead-3,-0.1,-0.42,0.22,0.711,False
+coherence,IndoNanoT5,Lead-3,-0.2,-0.52,0.14,0.901,False
+fluency,IndoBART,IndoNanoT5,0.36,0.14,0.62,0.0,True
+fluency,IndoBART,Lead-3,0.22,0.06,0.42,0.005,True
+fluency,IndoNanoT5,Lead-3,-0.14,-0.46,0.18,0.845,False

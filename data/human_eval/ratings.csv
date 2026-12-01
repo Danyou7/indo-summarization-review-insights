@@ -1,0 +1,151 @@
+item,article_id,system,factuality,relevance,coherence,fluency,notes
+1,20943,IndoNanoT5,5,4,4,5,
+1,20943,IndoBART,5,4,5,5,
+1,20943,Lead-3,5,4,4,5,
+2,24805,Lead-3,5,4,4,4,kalimat ketiga terpotong setelah 'widodo a . s .' (tempat/waktu hilang)
+2,24805,IndoNanoT5,2,3,4,5,"'pemerintah dinilai tak serius' tidak ada di artikel (artikel: langkah pemerintah dinilai sudah optimal); ajakan duduk sejajar ditujukan ke semua pihak, bukan GAM"
+2,24805,IndoBART,4,4,4,5,pendapat Widodo disajikan tanpa atribusi
+3,24647,IndoBART,5,3,5,5,tidak menyebut GMPP/Wapres maupun usulan islah informal
+3,24647,IndoNanoT5,2,3,3,4,"salah: yang dimaksud tujuan GMPP bertemu Wapres, bukan tujuan islah nasional"
+3,24647,Lead-3,5,4,4,5,
+4,13454,IndoNanoT5,4,4,4,5,"keterangan jaksa hanya menanyakan kebijakan adalah klaim kuasa hukum, disajikan tanpa atribusi"
+4,13454,Lead-3,5,4,4,5,kalimat 'demikian informasi yang diperoleh sctv' hanya pengisi
+4,13454,IndoBART,5,4,2,5,'spekulasi itu' menggantung: spekulasi soal saham Siti Hardiyanti tidak disebut
+5,15208,IndoNanoT5,5,5,5,5,
+5,15208,Lead-3,5,4,5,4,'dan dan' berulang; tuntutan sopir tidak disebut
+5,15208,IndoBART,3,3,2,4,"'mereka' merujuk ke penumpang, padahal yang menuntut tarif adalah sopir; aksi mogok tidak disebut; 'dan dan'"
+6,18245,Lead-3,5,3,5,5,tidak menyebut pelantikan dan prioritas perkara
+6,18245,IndoNanoT5,5,3,4,5,tidak menyebut siapa yang menyatakan
+6,18245,IndoBART,5,4,4,5,
+7,16728,IndoNanoT5,5,5,5,5,
+7,16728,IndoBART,5,5,5,5,
+7,16728,Lead-3,5,4,5,5,
+8,23032,IndoBART,5,4,5,5,latar aksi balasan tidak disebut
+8,23032,Lead-3,5,4,3,4,frasa 'bentrokan terjadi ketika' berulang dua kali
+8,23032,IndoNanoT5,5,3,5,5,rencana menyerbu kampus UBK tidak disebut
+9,22384,Lead-3,5,4,4,5,
+9,22384,IndoNanoT5,5,4,5,4,'menggelar seminar mencari format' janggal tanpa 'bertajuk'
+9,22384,IndoBART,5,4,5,5,
+10,16149,IndoBART,5,4,5,5,
+10,16149,Lead-3,5,5,4,4,salah ketik 'oraganisasi' terbawa dari sumber
+10,16149,IndoNanoT5,5,4,5,5,
+11,17498,IndoNanoT5,1,2,1,1,"kacau: 'diusulkan presiden megawati pada presiden megawati'; usulan datang dari Buyung, dan Awaloedin hanya mengingatkan soal prosedur"
+11,17498,Lead-3,5,4,4,5,
+11,17498,IndoBART,2,3,2,5,usulan agar Chaeruddin menyerahkan jabatan disajikan sebagai fakta; 'usulan itu' menggantung
+12,25294,Lead-3,5,4,4,5,
+12,25294,IndoNanoT5,5,5,5,5,
+12,25294,IndoBART,5,4,3,5,kalimat kedua melompat dari suasana antusias ke kekhawatiran keamanan
+13,20698,IndoBART,4,5,5,5,"penyebab keracunan menurut orang tua murid, disajikan sebagai fakta"
+13,20698,Lead-3,5,5,5,5,
+13,20698,IndoNanoT5,4,5,5,5,penyebab tanpa atribusi; 70 murid ditulis 'puluhan'
+14,16763,IndoBART,5,3,3,5,'program klasifikasi ini' menggantung: peresmian program tidak disebut
+14,16763,Lead-3,5,4,3,3,terpotong di 'didie b .' (nama tidak lengkap)
+14,16763,IndoNanoT5,5,3,4,5,peresmian program tidak disebut
+15,19613,IndoBART,5,5,5,5,
+15,19613,Lead-3,5,4,4,5,
+15,19613,IndoNanoT5,4,5,5,5,'menembak tewas' jadi 'menembak'
+16,18168,IndoBART,5,2,5,5,perkelahian massal sebagai inti berita tidak disebut
+16,18168,IndoNanoT5,5,5,5,5,
+16,18168,Lead-3,5,4,4,5,
+17,25605,Lead-3,5,4,3,3,terlalu panjang; ikut memuat '[ baca : ... ]'
+17,25605,IndoNanoT5,2,3,2,5,"salah: 137 warga digiring dan 18 ditahan, terkait bentrokan malam takbiran, bukan petasan"
+17,25605,IndoBART,5,3,3,5,'petasan itu' menggantung; korban petasan tidak disebut
+18,15699,Lead-3,5,4,5,5,
+18,15699,IndoBART,5,4,5,5,
+18,15699,IndoNanoT5,5,4,4,5,
+19,24376,IndoNanoT5,5,4,4,5,konteks inspeksi pasar tidak disebut
+19,24376,Lead-3,5,4,5,5,
+19,24376,IndoBART,5,5,5,5,
+20,16590,IndoNanoT5,5,5,5,5,
+20,16590,IndoBART,5,4,5,5,penyebab (harga kopi/karet anjlok) tidak disebut
+20,16590,Lead-3,5,4,5,5,
+21,25109,IndoBART,5,4,5,5,
+21,25109,IndoNanoT5,5,5,5,5,
+21,25109,Lead-3,5,4,4,3,memuat '[ baca : ... ]'
+22,26132,Lead-3,5,4,4,4,'speed boad' terbawa dari sumber
+22,26132,IndoNanoT5,4,2,4,4,tidak menyebut bahwa Tukijan tertembak; 'batalion brimob i' janggal
+22,26132,IndoBART,5,4,5,5,
+23,14115,IndoBART,3,3,2,4,'bisnis ini lebih menjanjikan ketimbang kolam pemancingan' salah rujukan: yang lebih menjanjikan adalah bisnis daging kepiting
+23,14115,IndoNanoT5,3,3,2,4,"sama dengan ringkasan lain: yang lebih menjanjikan adalah bisnis daging kepiting, bukan 'bisnis ini'"
+23,14115,Lead-3,5,4,4,5,
+24,13290,IndoBART,5,5,5,4,'pemeritah' terbawa dari sumber
+24,13290,IndoNanoT5,5,5,5,4,koma setelah 'yusuf muhammad' janggal
+24,13290,Lead-3,5,5,5,5,
+25,17759,Lead-3,5,4,4,5,
+25,17759,IndoBART,5,4,5,5,
+25,17759,IndoNanoT5,5,5,5,5,
+26,23336,Lead-3,5,4,5,5,
+26,23336,IndoBART,5,5,5,5,
+26,23336,IndoNanoT5,3,4,4,4,"yang gagal sepakat adalah rapat perumus Komisi A, bukan rapat paripurna; 'amendment' (bahasa Inggris)"
+27,16069,IndoNanoT5,5,3,2,2,kalimat kedua tidak lengkap (tanpa subjek/predikat)
+27,16069,Lead-3,5,4,4,5,
+27,16069,IndoBART,5,4,4,5,'setempat' tanpa anteseden
+28,24592,IndoBART,1,3,4,5,"salah orang: yang tertangkap tangan membawa 2 kg di halte adalah Turmanto, bukan pasangan Muhammad-Nur"
+28,24592,Lead-3,5,4,5,5,
+28,24592,IndoNanoT5,3,5,5,5,"salah tempat: ditahan di Mapolres Metro Jakpus, bukan Mapolda"
+29,14839,IndoNanoT5,4,4,4,2,'keterbukaan elite politik juga harus terbuka' rancu; tanpa atribusi ke Sri Sultan
+29,14839,IndoBART,5,4,5,5,tanpa atribusi ke Sri Sultan
+29,14839,Lead-3,5,5,5,5,
+30,17676,IndoNanoT5,5,5,5,5,
+30,17676,IndoBART,5,5,5,5,
+30,17676,Lead-3,5,4,3,4,kedatangan ke DPRD diulang dua kali
+31,21543,Lead-3,5,5,5,5,
+31,21543,IndoNanoT5,5,3,4,4,402 napi terancam kelaparan (inti berita) tidak disebut
+31,21543,IndoBART,5,5,5,5,
+32,25106,IndoNanoT5,5,5,5,5,
+32,25106,Lead-3,5,5,5,5,
+32,25106,IndoBART,5,5,5,5,
+33,26078,Lead-3,5,4,4,5,
+33,26078,IndoBART,5,5,5,5,
+33,26078,IndoNanoT5,5,5,5,5,
+34,26319,IndoNanoT5,5,5,5,5,
+34,26319,IndoBART,5,2,2,5,'masalah tersebut' menggantung; kelangkaan BBM tidak disebut
+34,26319,Lead-3,5,5,5,5,
+35,25261,Lead-3,5,5,5,5,
+35,25261,IndoNanoT5,2,4,4,5,salah: jenazah Nurkaman ditemukan di Tol Cikampek; yang ditemukan di pintu Tol Jatibening adalah kendaraan Rusdiono
+35,25261,IndoBART,5,4,5,5,
+36,19777,IndoBART,5,5,5,5,
+36,19777,IndoNanoT5,5,5,5,5,
+36,19777,Lead-3,5,4,5,5,
+37,13509,IndoBART,5,3,5,5,hanya pengantar; isi wawancara Maulani tidak tercakup
+37,13509,IndoNanoT5,2,2,3,4,"salah: Kivlan Zen disebut sebagai calon pengganti, bukan yang diganti; rumor disajikan sebagai fakta"
+37,13509,Lead-3,5,3,5,5,hanya pengantar; isi wawancara Maulani tidak tercakup
+38,13662,IndoNanoT5,3,4,3,5,usulan Panja (paripurna untuk mengganti Gubernur BI) disajikan sebagai fakta dan seolah masih pernyataan Sjahril
+38,13662,Lead-3,5,4,5,5,
+38,13662,IndoBART,5,4,4,5,
+39,13061,IndoNanoT5,5,4,3,4,pajak ganda diulang dari kalimat pertama
+39,13061,IndoBART,5,5,5,5,
+39,13061,Lead-3,5,5,5,5,
+40,18954,Lead-3,5,5,5,5,
+40,18954,IndoNanoT5,5,3,3,5,penyebab kematian tidak disebut; ancaman hukuman muncul tiba-tiba
+40,18954,IndoBART,5,4,4,5,
+41,19797,Lead-3,5,4,4,5,
+41,19797,IndoBART,5,5,5,5,
+41,19797,IndoNanoT5,3,2,4,5,"rencana menurunkan suku bunga SBI (inti berita) tidak disebut; optimisme pemulihan dikaitkan dengan pinjaman IMF, bukan indikator ekonomi"
+42,21165,Lead-3,5,4,4,5,
+42,21165,IndoNanoT5,4,5,5,4,"menurut artikel yang diduga akibat korsleting adalah ledakan, bukan api langsung"
+42,21165,IndoBART,5,5,5,5,
+43,17166,Lead-3,5,4,5,5,
+43,17166,IndoNanoT5,5,4,5,5,
+43,17166,IndoBART,5,4,5,5,
+44,14844,Lead-3,5,5,5,4,'stastus' terbawa dari sumber
+44,14844,IndoNanoT5,5,4,5,4,'stastus' terbawa dari sumber
+44,14844,IndoBART,2,3,2,4,terbalik: artikel menyebut joki sudah tidak tampak lagi
+45,16081,Lead-3,5,4,5,5,
+45,16081,IndoNanoT5,4,4,4,5,harapan Luhut ('bisa menyaingi' dengan syarat kriteria pemasok) disajikan sebagai fakta
+45,16081,IndoBART,5,3,3,5,kalimat kedua melompat dan tanpa konteks
+46,24761,IndoNanoT5,5,4,5,5,
+46,24761,Lead-3,5,5,5,5,
+46,24761,IndoBART,4,4,5,5,"yang berharap adalah Presiden, bukan 'pemerintah'"
+47,21963,IndoBART,5,5,5,5,
+47,21963,Lead-3,5,5,5,5,
+47,21963,IndoNanoT5,5,5,5,5,
+48,13641,Lead-3,5,4,5,5,alasan mogok tidak disebut
+48,13641,IndoBART,5,4,4,5,'tersebut' menggantung (premanisme belum disebut)
+48,13641,IndoNanoT5,4,4,4,5,"yang berjanji meninjau izin trayek adalah Pemda lewat asisten, bukan wali kota langsung"
+49,16068,IndoBART,5,4,5,5,
+49,16068,Lead-3,5,4,3,3,terpotong di 'profesor j . e .'
+49,16068,IndoNanoT5,4,4,5,4,syarat ('harus memiliki') disajikan sebagai fakta
+50,22649,Lead-3,5,5,5,5,
+50,22649,IndoBART,5,5,5,5,
+50,22649,IndoNanoT5,5,5,5,5,

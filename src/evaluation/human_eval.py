@@ -72,7 +72,27 @@ def collect() -> pd.DataFrame:
             raise ValueError(f"{c}: {len(bad)} missing or not 1-5, e.g. item {bad['item'].iloc[0]}")
     scores = scores[["item", "article_id", "system", *CRITERIA, "notes"]]
     scores.to_csv(DIR / "ratings.csv", index=False)
-    return scores.groupby("system")[CRITERIA].agg(["mean", "std"]).round(2)
+
+    # Paired bootstrap between systems on the same articles (results/evaluation/).
+    from src.evaluation.bootstrap import paired_bootstrap
+
+    out = Path("results/evaluation")
+    out.mkdir(parents=True, exist_ok=True)
+    systems = sorted(scores["system"].unique())
+    sig = []
+    for c in CRITERIA:
+        wide = scores.pivot(index="item", columns="system", values=c)
+        for i, a in enumerate(systems):
+            for b in systems[i + 1:]:
+                r = paired_bootstrap(wide[a], wide[b])
+                sig.append({"criterion": c, "system_a": a, "system_b": b, **r,
+                            "significant": r["ci_low"] > 0 or r["ci_high"] < 0})
+    pd.DataFrame(sig).round(3).to_csv(out / "human_eval_significance.csv", index=False)
+    summary = scores.groupby("system")[CRITERIA].agg(["mean", "std"]).round(2)
+    summary[("factuality", "share_le_3_%")] = scores.groupby("system")["factuality"].apply(
+        lambda s: round(100 * (s <= 3).mean(), 1))
+    summary.to_csv(out / "human_eval_summary.csv")
+    return summary
 
 
 if __name__ == "__main__":

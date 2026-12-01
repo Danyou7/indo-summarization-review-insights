@@ -13,7 +13,7 @@ Every number comes from `results/reviews/` and `results/sentiment_indobert/`, wh
 **Tokopedia: 4 in 5 recent reviews are complaints.** Most of them are about money:
 - Promos and vouchers that fail at checkout: 18% of complaints.
 - Shipping is no longer free: 7%.
-- Refunds and balance withdrawals: 6%.
+- Refunds and balance withdrawals: 10.5% (two topics).
 
 **SeaBank: 7 in 10 reviews are positive.** Users praise free, fast transfers and ease of
 use. The complaints concentrate on two things:
@@ -27,6 +27,14 @@ use. The complaints concentrate on two things:
 | Period covered | 16 Aug – 29 Nov 2026 | 21 – 29 Nov 2026 |
 | Negative / neutral / positive | **81.6%** / 7.8% / 10.6% | 19.6% / 9.9% / **70.4%** |
 | Topics found | 19 | 19 |
+
+**How far to trust this.** Hand checks of 200 reviews and all 57 summaries give these
+results:
+
+- The sentiment labels are right for 85.5% of reviews. Complaints and praise are reliable;
+  neutral is not.
+- IndoBART's copy-heavy summaries represent their group well: 4.56 out of 5.
+- IndoNanoT5's rewritten ones do so less well: 3.95.
 
 ## 1. Top complaints
 
@@ -128,9 +136,31 @@ still write a complaint.
 A known error: the SeaBank "admin fees" group is marked mostly negative, but many of its
 reviews are compliments about having no admin fee.
 
-**Manual check: pending.** 200 reviews (100 per app) have been sampled for hand
-labelling. This will measure the classifier on real app reviews rather than SmSA. See
-`src/reviews/human_eval.py`.
+**Manual check on real app reviews.** 200 random cleaned reviews (100 per app) were
+labelled by hand without seeing the model's prediction. Results are in
+`results/reviews/manual_eval.json`.
+
+| | Accuracy | Macro-F1 |
+|---|---:|---:|
+| SmSA test (in-domain) | 0.902 | 0.866 |
+| App reviews, hand-labelled (n = 200) | **0.855** | **0.761** |
+| Tokopedia only (n = 100) | 0.890 | |
+| SeaBank only (n = 100) | 0.820 | |
+
+| Human label → predicted | negative | neutral | positive |
+|---|---:|---:|---:|
+| negative (96) | **88** | 7 | 1 |
+| neutral (21) | 6 | **10** | 5 |
+| positive (83) | 7 | 3 | **73** |
+
+**What this means:**
+
+- **The classifier transfers reasonably to app reviews**, but loses about 5 accuracy
+  points and 10 macro-F1 points.
+- **Negative and positive are reliable.** It catches 92% of complaints and 88% of praise.
+  Complaints are rarely mistaken for praise (1 of 96).
+- **Neutral remains weak:** only 10 of 21 hand-labelled neutral reviews were caught.
+  Insights from the neutral groups should be read with care.
 
 ## 4. Domain shift: a news summarizer on app reviews
 
@@ -167,9 +197,26 @@ merges many reviews into one statement such as "many users report X".
 No summary introduced a number that is not in its input, unlike the rare number errors
 on news. With so few groups (57), this does not show the problem is gone.
 
-**Manual check: pending.** The rating sheet shows the 10 most typical reviews and the two
-summaries in blind order (A/B), for all 57 groups. Each summary is rated 1–5 on whether
-it represents the group.
+**Manual check: does the summary represent the group?** For all 57 groups, the rater saw
+the 10 most typical reviews and the two summaries in blind order (A/B), and rated each
+summary 1–5.
+
+| | IndoBART | IndoNanoT5 |
+|---|---:|---:|
+| Mean score, all groups (n = 57) | **4.56** | 3.95 |
+| Tokopedia | 4.42 | 3.71 |
+| SeaBank | 4.73 | 4.23 |
+| Groups rated 1–2 (does not represent) | 1.8% | 8.8% |
+
+IndoBART is rated higher: +0.61 [95% CI 0.39, 0.83], paired bootstrap.
+
+**Copying wins here.** IndoBART mostly copies the first, most typical reviews, so its
+summaries stay faithful to the group. When IndoNanoT5 rewrites, it more often mixes up or
+drops the point.
+
+This matches the news results (`reports/evaluation.md`, Section 5), where IndoBART was
+also more factual than IndoNanoT5. For the insight report, **the faithful, copy-heavy
+summaries are the more trustworthy ones**, even though they are less abstractive.
 
 ## 5. Method details
 
@@ -204,10 +251,10 @@ share, share of reviews with no topic, and c_v coherence.
 - **Topic names are interpretation.** They come from keywords and summaries, not from
   labelled data. About a quarter of complaints fall in no topic.
 - **The sentiment model was trained on another domain.** SmSA reviews are mostly about
-  restaurants and places. Its accuracy on app reviews is not measured yet (manual check
-  pending).
+  restaurants and places. On 200 hand-labelled app reviews it reaches 0.855 accuracy and
+  0.761 macro-F1, against 0.902 and 0.866 on SmSA. Neutral is the weak class.
 - **The summaries are extractive in practice.** They show the most typical reviews, not a
-  synthesis of the whole group. No reference summaries exist, so only the pending manual
-  rating can judge them.
+  synthesis of the whole group. No reference summaries exist; the manual check covers one
+  rater and 57 groups.
 - **Google Play reviews are not a representative sample of users.** Unhappy users are
   more likely to write.

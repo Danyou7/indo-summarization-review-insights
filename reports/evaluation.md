@@ -10,6 +10,16 @@ This report compares five systems on the two Liputan6 test sets (Koto et al., 20
 Every number comes from `results/evaluation/` and is reproduced by
 `python -m src.run_evaluation`. Code and figures are in `notebooks/05_evaluation.ipynb`.
 
+**In short:**
+
+- **Automatic metrics** (ROUGE, BERTScore): IndoNanoT5 > IndoBART > Lead-3 > TextRank,
+  and every difference is significant.
+- **Human factuality rating** (50 articles): Lead-3 (5.00) > IndoBART (4.66) >
+  IndoNanoT5 (4.24), also all significant.
+
+The model that rewrites the most scores best on overlap with the reference, but it gets the
+most facts wrong.
+
 ## 1. Setup
 
 | Item | Choice |
@@ -73,8 +83,10 @@ both test sets (see `results/evaluation/significance_*.csv`).
 
 ### Findings
 
-1. **Both abstractive models beat every extractive baseline, and IndoNanoT5 is best** on
-   all metrics and both test sets. ROUGE and BERTScore rank the systems in the same order.
+1. **On the automatic metrics, both abstractive models beat every extractive baseline, and
+   IndoNanoT5 is best** on all metrics and both test sets. ROUGE and BERTScore rank the
+   systems in the same order. The human evaluation (Section 5) reverses this ranking on
+   factuality.
 2. **Better on average, not on every article.** IndoNanoT5 beats Lead-3 on 61.5% of
    canonical articles (IndoBART: 59.3%). It beats IndoBART on only 52.0%. Its lead over
    IndoBART is small but consistent.
@@ -201,9 +213,69 @@ sub-word pieces that the model can recombine wrongly.
 
 ## 5. Human evaluation
 
-*Pending.* The blind rating sheet is ready: 50 articles, each with the Lead-3, IndoBART
-and IndoNanoT5 summaries, rated 1–5 on factuality, relevance, coherence and fluency.
-See `data/human_eval/README.md`. Results will be added here after rating.
+### Setup
+
+- **Sample:** 50 random canonical-test articles (seed 42).
+- **Systems:** Lead-3, IndoBART and IndoNanoT5, shown in random order as A/B/C. All
+  summaries are lowercased.
+- **Criteria:** factuality, relevance, coherence and fluency, each rated 1–5 by one rater
+  (the author).
+- **Instructions:** `data/human_eval/README.md`.
+- **Data:** scores and the rater's notes, without article text, are in
+  `data/human_eval/ratings.csv`. Summary tables are in `results/evaluation/human_eval_*.csv`.
+
+### Scores
+
+| System | Factuality | Relevance | Coherence | Fluency | Factuality ≤ 3 |
+|---|---:|---:|---:|---:|---:|
+| Lead-3 | **5.00** | **4.24** | **4.44** | 4.70 | 0% |
+| IndoBART-v2 | 4.66 | 4.04 | 4.34 | **4.92** | 10% |
+| IndoNanoT5-base | 4.24 | 4.02 | 4.24 | 4.56 | **22%** |
+
+Paired bootstrap tests (95% CI, 1,000 resamples):
+
+| Criterion | Result |
+|---|---|
+| Factuality | **Lead-3 > IndoBART > IndoNanoT5**, every difference significant. Lead-3 − IndoNanoT5 is +0.76 [0.48, 1.08]; IndoBART − IndoNanoT5 is +0.42 [0.12, 0.76]. |
+| Relevance | No significant difference. All CIs include 0, although Lead-3 is about 0.2 ahead. |
+| Coherence | No significant difference. |
+| Fluency | IndoBART is significantly more fluent than Lead-3 (+0.22) and IndoNanoT5 (+0.36). |
+
+### Findings
+
+**The human ranking on factuality is the reverse of the ROUGE ranking.** IndoNanoT5 has
+the highest ROUGE and BERTScore, yet it gets the most facts wrong.
+
+**IndoNanoT5's errors.** The rater's notes show:
+
+- **Wrong roles and entities:**
+  - the person replaced and the replacement are swapped;
+  - a different person is said to be caught;
+  - the wrong police headquarters or toll gate is named.
+- **Opinion stated as fact.** Claims, hopes and rumours appear without saying who made
+  them.
+- **Garbled sentences**, such as a president "proposing to" herself.
+
+**IndoBART's errors are milder.** It rewrites less, so it has fewer chances to go wrong:
+
+- dangling references such as "petasan itu" or "masalah tersebut";
+- an occasional wrong referent;
+- one reversed fact.
+
+**Lead-3 never makes a factual error.** It copies sentences, but it is cut at arbitrary
+points (names truncated after initials) and keeps filler such as "[ baca : ... ]".
+
+**Abstractiveness costs faithfulness.** This matches the automatic flags in Section 4.3:
+- IndoNanoT5 writes the most new text (25% novel trigrams).
+- It is the only system that introduced wrong numbers.
+- It has the most factual errors in this sample.
+
+**For an application where correctness matters, the higher-ROUGE model is not the better
+choice.** ROUGE alone would have picked the least faithful system.
+
+**Caveats:**
+- There is one rater and 50 articles, so this shows tendencies.
+- Blinding is imperfect: Lead-3 is recognisable by its length and original casing patterns.
 
 ## 6. Limitations
 
