@@ -1,15 +1,55 @@
 # From News to Customer Reviews: Benchmarking Indonesian Text Summarization Models and Extracting Product Insights
 
-> **Status:** work in progress. Results below will be filled in only from experiments actually run (see `results/`).
+**Live demo:** [indo-summarization-review-insights-by-danutirta.streamlit.app](https://indo-summarization-review-insights-by-danutirta.streamlit.app/) · **Models:**
+[IndoBART](https://huggingface.co/Danyou7/indobart-v2-liputan6),
+[IndoNanoT5](https://huggingface.co/Danyou7/indonanot5-base-liputan6),
+[IndoBERT sentiment](https://huggingface.co/Danyou7/indobert-base-p1-smsa)
+
+## Key results
+
+Every number below comes from experiments in this repo (see `results/`).
+
+- **Benchmark.** I fine-tuned IndoBART and IndoNanoT5 on 50K Liputan6 news articles (27%
+  of the training data).
+  - IndoNanoT5 reaches **36.6 ROUGE-Lsum**: +3.3 over the Lead-3 baseline, and about 1.4
+    below the best published model.
+  - All differences are significant (paired bootstrap).
+- **ROUGE picks the wrong model.** In a blind human rating of 50 articles, factuality
+  reverses the ROUGE ranking:
+
+  | Lead-3 | IndoBART | IndoNanoT5 |
+  |---:|---:|---:|
+  | 5.00 | 4.66 | 4.24 |
+
+  The model that rewrites the most also invents the most errors, for example wrong people,
+  places and years.
+- **Review insights.** The pipeline analyses 5,700 Google Play reviews of Tokopedia and
+  SeaBank:
+  - Tokopedia: 82% negative. Top complaints are failing promos and vouchers (18%), sellers,
+    refunds, and the end of free shipping.
+  - SeaBank: 70% positive. Top complaints are login and account verification, and an
+    unavailable loan feature.
+- **Domain shift.** On reviews, IndoBART copies the input in 54-65% of summaries, against
+  22% on news. The sentiment model drops from 0.902 to 0.855 accuracy on hand-labelled app
+  reviews.
 
 ## 1. Problem & Motivation
 
-<!-- TODO: why Indonesian summarization is under-served; why customer reviews are a useful real-world application. -->
+Indonesian has far fewer public summarization benchmarks and fine-tuned models than
+English. Published results are also rarely checked beyond ROUGE. This project asks two
+practical questions:
+
+1. Which summarization method works best for Indonesian news when quality is judged by
+   automatic metrics **and** by a human reading for factual errors?
+2. Can such a model turn thousands of informal customer reviews into insights that a
+   product team can act on, and what breaks when it moves from formal news to informal
+   reviews?
 
 The project has two stages:
 
 - **Stage A: Benchmarking.** Compare extractive and abstractive summarization methods on Indonesian news with reference summaries.
-- **Stage B: Application.** Use the best Stage A model to summarize Google Play Store reviews per topic and sentiment, producing product insights for non-technical readers.
+- **Stage B: Application.** Summarize Google Play Store reviews per topic and sentiment
+  with the Stage A models, producing product insights for non-technical readers.
 
 ## 2. Data
 
@@ -25,10 +65,27 @@ The project has two stages:
 |---|---|
 | Extractive baseline | Lead-3 |
 | Extractive baseline | TextRank |
-| Abstractive | IndoBART (fine-tuned) |
-| Abstractive | IndoT5 (fine-tuned) |
+| Abstractive | IndoBART-v2 (`indobenchmark/indobart-v2`), fine-tuned |
+| Abstractive | IndoNanoT5-base (`LazarusNLP/IndoNanoT5-base`), fine-tuned |
 
-**Stage B pipeline:** review preprocessing → sentiment (IndoBERT, SmSA) → topics (BERTopic) → summary per topic × sentiment.
+Both abstractive models are fine-tuned with Hugging Face `Seq2SeqTrainer` on Kaggle
+(2x T4). Early stopping uses validation ROUGE-L, and test decoding uses beam search. They
+are evaluated with:
+
+- ROUGE and BERTScore;
+- novel n-grams (how much a summary rewrites rather than copies);
+- paired bootstrap tests;
+- automatic error flags;
+- a blind human rating.
+
+**Stage B pipeline:**
+
+1. Review scraping, without personal data.
+2. Cleaning and slang normalisation.
+3. Sentiment: IndoBERT fine-tuned on SmSA.
+4. Topics: BERTopic with multilingual embeddings.
+5. A summary per topic × sentiment group.
+6. Hand checks of the sentiment labels and the summaries.
 
 ## 4. Results
 
@@ -228,7 +285,22 @@ Re-scraping returns newer reviews, so the exact numbers will differ.
 
 ## 9. Demo & Models
 
-<!-- TODO: Hugging Face Spaces demo link and model links on the HF Hub. -->
+- **Demo:** [https://indo-summarization-review-insights-by-danutirta.streamlit.app/](https://indo-summarization-review-insights-by-danutirta.streamlit.app/), on Streamlit Community Cloud. The app sleeps after 12 h
+  without visitors; the first load can take a minute.
+  - Tab 1 summarizes any Indonesian text with either model. It warns when the summary
+    contains numbers that are not in the input.
+  - Tab 2 shows the review insights.
+- **Models** on the Hugging Face Hub, all for non-commercial research use because of the
+  Liputan6 license (the sentiment model is MIT):
+
+  | Model | Task | Main result |
+  |---|---|---|
+  | [Danyou7/indobart-v2-liputan6](https://huggingface.co/Danyou7/indobart-v2-liputan6) | News summarization | 35.28 ROUGE-Lsum; human factuality 4.66 / 5 |
+  | [Danyou7/indonanot5-base-liputan6](https://huggingface.co/Danyou7/indonanot5-base-liputan6) | News summarization | 36.60 ROUGE-Lsum; human factuality 4.24 / 5 |
+  | [Danyou7/indobert-base-p1-smsa](https://huggingface.co/Danyou7/indobert-base-p1-smsa) | 3-class sentiment | SmSA test accuracy 0.902, macro-F1 0.866 |
+
+- **Run the demo locally:** `streamlit run app/streamlit_app.py`. A Docker setup for a
+  Hugging Face Space is in `app/space/`; Docker Spaces need a paid plan.
 
 ## Repository Structure
 
