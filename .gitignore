@@ -53,9 +53,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# --- Local AI assistant context (not part of the repo) ---
-CLAUDE.md
-.claude/
 
 # --- Raw predictions: large and contain dataset text (Liputan6 must not be
 # redistributed). Regenerate with: python -m src.run_extractive configs/*.yaml
